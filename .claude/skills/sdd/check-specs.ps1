@@ -90,6 +90,12 @@ foreach ($id in $requirements.Keys | Sort-Object) {
     }
 }
 
+foreach ($spec in $requirements.Keys | Group-Object { $requirements[$_].File } | Sort-Object Name) {
+    $manual = @($spec.Group | Where-Object { $requirements[$_].Manual }).Count
+    $proven = @($spec.Group | Where-Object { -not $requirements[$_].Manual -and $referenced.ContainsKey($_) }).Count
+    Write-Output "$($spec.Name): $proven/$($spec.Count) proven by tests, $manual verified manually"
+}
+
 if ($findings.Count -gt 0) {
     $findings | ForEach-Object { Write-Output "FAIL $_" }
     exit 1

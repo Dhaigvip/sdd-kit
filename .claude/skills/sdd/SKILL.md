@@ -40,7 +40,8 @@ missing, and say so if you see a flaw, a risk or a better approach.
 
 Write `<feature>.plan.md` next to the spec: the approach, the files affected, the risks, and small tasks that can each
 be reviewed on their own. For a feature that spans projects, one task per project. Each task is a checkbox that names
-the requirement IDs it covers: `- [ ] TODO-004 Mark a to-do as done (API)`. **Stop**. The developer reviews the plan
+the requirement IDs it covers: `- [ ] TODO-004 Mark a to-do as done (API)`. Every added or changed ID appears in at
+least one task. **Stop**. The developer reviews the plan
 and gives the go-ahead or asks for changes.
 
 The plan file is committed with the work, so the next session can pick it up.
@@ -73,7 +74,7 @@ A requirement no test can prove gets `Verified: manual` in its section instead.
    & .claude\skills\sdd\check-specs.ps1 -Tests test\Api.Tests, test\Web.Tests
    ```
 
-   It finds the specs itself. Fix what it reports; tell the developer about anything you cannot fix.
+   It finds the specs itself and prints how many requirements of each spec are proven. Fix what it reports; tell the developer about anything you cannot fix.
 3. Review the code diff against the spec. Behaviour the code adds that no requirement states needs a spec change
    (step 2) or is removed. Tell the developer which.
 4. When every task is ticked and the checks pass, delete the plan file.
