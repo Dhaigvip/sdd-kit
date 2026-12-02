@@ -10,6 +10,7 @@ change, and every requirement is proven by an end-to-end test that names it.
 | `.claude/skills/sdd/SKILL.md` | The process, as a Claude Code skill |
 | `.claude/skills/sdd/spec-template.md` | A new spec |
 | `.claude/skills/sdd/check-specs.ps1` | Checks that specs and tests line up; the agent runs it |
+| `sample/` | A to-do solution built with the kit, to show it in use |
 
 ## The process
 
