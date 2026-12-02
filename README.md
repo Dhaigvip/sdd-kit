@@ -21,9 +21,9 @@ change, and every requirement is proven by an end-to-end test that names it.
 | 1. Request | Asks about anything unclear or missing; says so if it sees a flaw, a risk or a better approach. Writes nothing yet | Describes what to build or change, and why |
 | 2. Specify | Writes the spec change, sets `Status: Draft`, shows the diff and stops | Reviews; approves or asks for changes |
 | | On approval, sets `Status: Approved` | |
-| 3. Plan | Writes the plan in the chat (approach, files, risks, small tasks) and stops | Reviews; gives the go-ahead or asks for changes |
-| 4. Implement | For each task, writes the end-to-end test that names the requirement first, then the code | |
-| 5. Verify | Runs the tests and the spec check, fixes what it reports, summarises | Reviews the result |
+| 3. Plan | Writes `<feature>.plan.md` next to the spec (approach, files, risks, a task checklist) and stops | Reviews; gives the go-ahead or asks for changes |
+| 4. Implement | For each task, writes the end-to-end test that names the requirement first, then the code, and ticks the task | |
+| 5. Verify | Runs the tests and the spec check, fixes what it reports, checks the code adds no behaviour the spec does not state, deletes the plan file, summarises | Reviews the result |
 
 No code is written before the developer approves the spec, and no step after a stop starts without the developer's
 approval.
@@ -43,6 +43,8 @@ The skill has the details: ID and version rules, and how each language names a r
 - One `### <ID> <title>` heading per requirement, for example `### TODO-004 A to-do can have a due date`. IDs are a
   prefix, a hyphen and a number, are unique across the solution, and are never reused.
 - `Verified: manual` in a requirement's section when no automated test can prove it.
+- While a feature is being built, `<feature>.plan.md` next to its spec holds the plan and the task checklist, so work
+  can carry on in a later session. It is deleted when the feature is done.
 
 ## Updating a spec
 

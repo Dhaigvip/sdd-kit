@@ -38,16 +38,20 @@ missing, and say so if you see a flaw, a risk or a better approach.
 
 ## 3. Plan
 
-Write in the chat: the approach, the files affected, the risks, and small tasks that can each be reviewed on their
-own. For a feature that spans projects, one task per project. Each task names the requirement IDs it covers.
-**Stop**. The developer reviews the plan and gives the go-ahead or asks for changes.
+Write `<feature>.plan.md` next to the spec: the approach, the files affected, the risks, and small tasks that can each
+be reviewed on their own. For a feature that spans projects, one task per project. Each task is a checkbox that names
+the requirement IDs it covers: `- [ ] TODO-004 Mark a to-do as done (API)`. **Stop**. The developer reviews the plan
+and gives the go-ahead or asks for changes.
+
+The plan file is committed with the work, so the next session can pick it up.
 
 ## 4. Implement
 
-For each task:
+If the feature has a plan file, read it and carry on from the first unticked task. For each task:
 
 1. Write the end-to-end test that proves the requirement, named after its ID. It fails first.
 2. Write the code until it passes.
+3. Tick the task in the plan file.
 
 One end-to-end test per requirement, through the entry point the requirement names. Name the ID in the test so the
 check finds it:
@@ -70,7 +74,10 @@ A requirement no test can prove gets `Verified: manual` in its section instead.
    ```
 
    It finds the specs itself. Fix what it reports; tell the developer about anything you cannot fix.
-3. Summarise for the developer: the spec change, the code change, and which tests prove which IDs. The developer
+3. Review the code diff against the spec. Behaviour the code adds that no requirement states needs a spec change
+   (step 2) or is removed. Tell the developer which.
+4. When every task is ticked and the checks pass, delete the plan file.
+5. Summarise for the developer: the spec change, the code change, and which tests prove which IDs. The developer
    reviews the result.
 
 The developer does not run these; you do.
