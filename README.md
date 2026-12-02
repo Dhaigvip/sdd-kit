@@ -7,6 +7,8 @@ change, and every requirement is proven by an end-to-end test that names it.
 
 | Path | What it is |
 |---|---|
+| `CLAUDE.md` | The team rules: turns on both skills, and sets how we work, code changes, comments, tests and git |
+| `.claude/skills/commit/SKILL.md` | The commit procedure: tests, self-review, the developer's approval, no AI attribution |
 | `.claude/skills/sdd/SKILL.md` | The process, as a Claude Code skill |
 | `.claude/skills/sdd/spec-template.md` | A new spec |
 | `.claude/skills/sdd/check-specs.ps1` | Checks that specs and tests line up; the agent runs it |
@@ -44,8 +46,8 @@ The skill has the details: ID and version rules, and how each language names a r
 
 ## Use it in a project
 
-1. Copy `.claude/skills/sdd/` to the solution's `.claude/skills/sdd/`.
-2. Add to the solution's `CLAUDE.md`: `Every behaviour change follows the sdd skill.`
+1. Copy `.claude/skills/sdd/` and `.claude/skills/commit/` to the solution's `.claude/skills/`.
+2. Copy `CLAUDE.md` to the solution root. If the solution already has one, add the kit's lines and sections to it.
 
 The agent writes the specs and runs the check. To run the check yourself, for example in CI, run it from the solution
 root with every test folder:
