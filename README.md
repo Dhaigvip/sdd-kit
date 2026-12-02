@@ -36,8 +36,9 @@ The skill has the details: ID and version rules, and how each language names a r
 ## Spec format
 
 - **One spec per feature, not per project.** A feature whose code spans several projects (API, business logic, UI)
-  still has one spec, in `specs/` at the solution root. A feature inside one project may keep its spec in that project.
-- A spec is any `<feature>.spec.md` file under the solution root. Other Markdown files are not specs.
+  still has one spec.
+- All specs live in `specs/` at the solution root, in subfolders if that helps. A spec is any `<feature>.spec.md` file
+  there. Other Markdown files are not specs.
 - `Version: <major.minor.patch>` and `Status: Draft` or `Approved` at the top.
 - `## Change log` with one entry per version: `- 1.2.0 (2026-12-02): Added TODO-004.`
 - One `### <ID> <title>` heading per requirement, for example `### TODO-004 A to-do can have a due date`. IDs are a

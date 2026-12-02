@@ -19,12 +19,11 @@ missing, and say so if you see a flaw, a risk or a better approach.
 ## 2. Specify
 
 1. **A spec belongs to a feature, not to a project.** One feature has one spec, even when its code spans several
-   projects, for example an API endpoint, business logic and UI.
-   - A feature that spans projects: `specs/<feature>.spec.md` at the solution root.
-   - A feature inside one project: `<feature>.spec.md` in that project, or in `specs/` at the root.
+   projects, for example an API endpoint, business logic and UI. All specs live in `specs/` at the solution root, in
+   subfolders if that helps: `specs/<feature>.spec.md` or `specs/<area>/<feature>.spec.md`.
 
    Open the spec of the feature you are changing. If the feature has no spec yet, copy `spec-template.md` from this
-   skill's folder to `<feature>.spec.md` in the right place and fill it in.
+   skill's folder to `specs/<feature>.spec.md` and fill it in.
 2. Write what the system does, not how. One requirement per behaviour a user or client can observe, at the entry
    point where they observe it (API, UI or CLI). Code behind those entry points, such as business logic, has no
    requirement of its own. One `### <ID> <title>` per requirement, with a short paragraph: "When ..., the system ...".
@@ -74,7 +73,7 @@ A requirement no test can prove gets `Verified: manual` in its section instead.
    & .claude\skills\sdd\check-specs.ps1 -Tests test\Api.Tests, test\Web.Tests
    ```
 
-   It finds the specs itself and prints how many requirements of each spec are proven. Fix what it reports; tell the developer about anything you cannot fix.
+   It reads the specs in `specs/` and prints how many requirements of each spec are proven. Fix what it reports; tell the developer about anything you cannot fix.
 3. Review the code diff against the spec. Behaviour the code adds that no requirement states needs a spec change
    (step 2) or is removed. Tell the developer which.
 4. When every task is ticked and the checks pass, delete the plan file.

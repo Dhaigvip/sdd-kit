@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-Checks that every requirement in the specs under the current folder is proven by a test, that tests name only known
+Checks that every requirement in the specs under specs\ in the current folder is proven by a test, that tests name only known
 requirements, and that every spec version has a change-log entry.
 #>
 param(
@@ -19,7 +19,12 @@ function Get-SourceFiles([string]$folder, [string]$filter = '*') {
         Where-Object { $_.FullName.Substring($root.Length) -notmatch '[\\/](bin|obj|node_modules|\.git)[\\/]' }
 }
 
-foreach ($file in Get-SourceFiles '.' '*.spec.md') {
+if (-not (Test-Path -LiteralPath 'specs' -PathType Container)) {
+    Write-Output "FAIL no specs folder in $((Get-Location).Path); run the check from the solution root"
+    exit 1
+}
+
+foreach ($file in Get-SourceFiles 'specs' '*.spec.md') {
     $version = $null
     $changeLogVersions = @()
     $inChangeLog = $false
