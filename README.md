@@ -13,13 +13,20 @@ change, and every requirement is proven by an end-to-end test that names it.
 
 ## The process
 
-1. **Specify.** Change the spec: requirements, version, change log. Review it before any code.
-2. **Plan.** Approach, files, risks and small tasks. Review it.
-3. **Implement.** For each task, the end-to-end test that names the requirement first, then the code.
-4. **Verify.** The agent runs the tests and the spec check.
+| Step | Agent | Developer |
+|---|---|---|
+| 1. Request | Asks about anything unclear or missing; says so if it sees a flaw, a risk or a better approach. Writes nothing yet | Describes what to build or change, and why |
+| 2. Specify | Writes the spec change, sets `Status: Draft`, shows the diff and stops | Reviews; approves or asks for changes |
+| | On approval, sets `Status: Approved` | |
+| 3. Plan | Writes the plan in the chat (approach, files, risks, small tasks) and stops | Reviews; gives the go-ahead or asks for changes |
+| 4. Implement | For each task, writes the end-to-end test that names the requirement first, then the code | |
+| 5. Verify | Runs the tests and the spec check, fixes what it reports, summarises | Reviews the result |
+
+No code is written before the developer approves the spec, and no step after a stop starts without the developer's
+approval.
 
 A bug or review comment against behaviour the spec states gets a failing test that names that requirement, then the
-fix. Behaviour the spec gets wrong or leaves out starts again at step 1.
+fix. Behaviour the spec gets wrong or leaves out goes back to step 2, Specify.
 
 The skill has the details: ID and version rules, and how each language names a requirement in a test.
 

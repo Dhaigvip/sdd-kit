@@ -6,9 +6,17 @@ description: Spec-driven development. Use for any change to what the system does
 # Spec-driven development
 
 The specs (`*.spec.md` files) say what the system does. Code and tests follow them. Never change behaviour without a
-spec change, and never write code before the user has approved the spec change.
+spec change, and never write code before the developer has approved the spec change.
 
-## 1. Specify
+Roles: you, the agent, write the spec, the plan, the tests and the code, and run the checks. The developer reviews and
+approves at each **stop**. Only the developer's approval moves the work past a stop.
+
+## 1. Request
+
+The developer describes what to build or change, and why. Before writing anything, ask about whatever is unclear or
+missing, and say so if you see a flaw, a risk or a better approach.
+
+## 2. Specify
 
 1. **A spec belongs to a feature, not to a project.** One feature has one spec, even when its code spans several
    projects, for example an API endpoint, business logic and UI.
@@ -25,15 +33,16 @@ spec change, and never write code before the user has approved the spec change.
 4. Version: major for removed or changed behaviour, minor for added behaviour, patch for wording only. Add a change-log
    entry naming the IDs: `- 1.3.0 (2026-12-02): Added TODO-007; changed TODO-002.`
 5. Set `Status: Draft`.
-6. Show the spec diff and **stop**. Wait for the user's approval. When they approve, set `Status: Approved`.
+6. Show the spec diff and **stop**. The developer reviews it and approves it or asks for changes. Only when the
+   developer approves, set `Status: Approved`.
 
-## 2. Plan
+## 3. Plan
 
 Write in the chat: the approach, the files affected, the risks, and small tasks that can each be reviewed on their
 own. For a feature that spans projects, one task per project. Each task names the requirement IDs it covers.
-**Stop** and wait for the user's go-ahead.
+**Stop**. The developer reviews the plan and gives the go-ahead or asks for changes.
 
-## 3. Implement
+## 4. Implement
 
 For each task:
 
@@ -51,7 +60,7 @@ check finds it:
 
 A requirement no test can prove gets `Verified: manual` in its section instead.
 
-## 4. Verify
+## 5. Verify
 
 1. Run the tests of every project the change touched.
 2. From the solution root, run the spec check in this skill's folder, passing every test folder of the solution:
@@ -60,13 +69,14 @@ A requirement no test can prove gets `Verified: manual` in its section instead.
    & .claude\skills\sdd\check-specs.ps1 -Tests test\Api.Tests, test\Web.Tests
    ```
 
-   It finds the specs itself. Fix what it reports; tell the user about anything you cannot fix.
-3. Summarise for the user: the spec change, the code change, and which tests prove which IDs.
+   It finds the specs itself. Fix what it reports; tell the developer about anything you cannot fix.
+3. Summarise for the developer: the spec change, the code change, and which tests prove which IDs. The developer
+   reviews the result.
 
-The user does not run these; you do.
+The developer does not run these; you do.
 
 ## Bugs and review comments
 
 - **The spec states the expected behaviour:** write a failing test that names that requirement's ID, then fix the
   code. The spec does not change.
-- **The spec is wrong or silent:** start at step 1 with a spec change.
+- **The spec is wrong or silent:** go to step 2 and change the spec.
