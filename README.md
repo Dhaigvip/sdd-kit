@@ -44,6 +44,24 @@ The skill has the details: ID and version rules, and how each language names a r
   prefix, a hyphen and a number, are unique across the solution, and are never reused.
 - `Verified: manual` in a requirement's section when no automated test can prove it.
 
+## Updating a spec
+
+An update follows the same steps as a new spec: the developer asks, the agent changes the spec, sets
+`Status: Draft` and stops for review, then plans, writes the tests and the code, and runs the checks.
+
+| Change | Version | IDs | Tests and code |
+|---|---|---|---|
+| Add behaviour | Minor (`1.2.0` to `1.3.0`) | A new ID, the next free number | A new test, then the code |
+| Change behaviour | Major (`1.3.0` to `2.0.0`) | Same ID, text changed | Update the test, then the code |
+| Remove behaviour | Major | Requirement deleted; its ID is never reused | Delete its test, or the check fails |
+| Wording only | Patch (`1.3.0` to `1.3.1`) | Unchanged | None; the agent stops after the spec |
+
+Every version gets a change-log entry naming the IDs, for example `- 1.3.0 (2026-12-02): Added TODO-006.`
+Git keeps the earlier versions.
+
+A bug fix needs no spec change when the spec already states the right behaviour: the agent writes a failing test
+that names that requirement, then fixes the code.
+
 ## Use it in a project
 
 1. Copy `.claude/skills/sdd/` and `.claude/skills/commit/` to the solution's `.claude/skills/`.
