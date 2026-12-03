@@ -65,10 +65,36 @@ Git keeps the earlier versions.
 A bug fix needs no spec change when the spec already states the right behaviour: the agent writes a failing test
 that names that requirement, then fixes the code.
 
+## Coding standards
+
+The spec says what the code does; a coding standard says how it is written. Keep standards out of the specs and the
+skill:
+
+- Enforce what a tool can check, such as formatting and naming, with `.editorconfig` and analyzers, so a violation
+  fails the build.
+- Give the agent the rest as a rule file in `.claude/rules/`. A rule with `paths` loads only when Claude reads or edits
+  a matching file, so a C# standard costs nothing while it works on Python.
+
+For example, `.claude/rules/csharp.md` points at the team's C# standard instead of copying it:
+
+```markdown
+---
+paths:
+  - "**/*.cs"
+---
+
+# C# coding standard
+
+Before writing or changing C# code, read `docs/coding-standard-csharp.md` and follow it.
+```
+
+The sample has a short one with the rules written in: `sample/.claude/rules/csharp.md`.
+
 ## Use it in a project
 
 1. Copy `.claude/skills/sdd/` and `.claude/skills/commit/` to the solution's `.claude/skills/`.
 2. Copy `CLAUDE.md` to the solution root. If the solution already has one, add the kit's lines and sections to it.
+3. Optionally, add a rule file per language to `.claude/rules/`, as under Coding standards.
 
 The agent writes the specs and runs the check. To run the check yourself, for example in CI, run it from the solution
 root with every test folder:
