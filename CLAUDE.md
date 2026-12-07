@@ -16,6 +16,8 @@ feature needs a full plan. For behaviour changes, the sdd skill's steps apply.
 6. **Review**: Review your own diff for correctness, dead code, comment quality, test coverage, and unintended changes.
    Then summarise it for the developer.
 
+Keep what you write for the developer short and to the point.
+
 ## Code changes
 
 - Keep diffs minimal. Don't move, reorder, or reformat existing code when adding new code, so the diff shows only the
@@ -25,6 +27,7 @@ feature needs a full plan. For behaviour changes, the sdd skill's steps apply.
   - If you spot pre-existing dead code elsewhere, list it and ask before removing it.
   - Always call out removals in your summary so the developer can review them.
 - Keep existing comments. Rewrite one only when you change the code it describes.
+- Reuse existing code instead of duplicating it. Ask before extracting or refactoring existing code.
 
 ## Code comments
 
@@ -41,6 +44,7 @@ feature needs a full plan. For behaviour changes, the sdd skill's steps apply.
     /// Receives the handler's log lines.
     /// </param>
     ```
+- Don't add empty tags for parameters or return values.
 
 ## Tests
 

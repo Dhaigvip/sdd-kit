@@ -14,7 +14,7 @@ approves at each **stop**. Only the developer's approval moves the work past a s
 ## 1. Request
 
 The developer describes what to build or change, and why. Before writing anything, ask about whatever is unclear or
-missing, and say so if you see a flaw, a risk or a better approach.
+missing, and say so if you see a flaw, a risk or a better approach. Do not guess.
 
 ## 2. Specify
 
